@@ -1,0 +1,20 @@
+name: rag-gate
+on: [pull_request, push]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -t . -v
+      - run: python -m unittest discover -s tests/reliability -t . -v
+      # Explicit --as-of keeps version-precedence gate deterministic regardless of runner clock.
+      - run: python -m rag release --as-of 2026-12-29 --docs data/corpus_v2 --golden evals/golden_v2.jsonl --extended-gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: var/report.json

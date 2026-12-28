@@ -1,0 +1,15 @@
+{
+  "demo-eng-token": {
+    "tenant": "platform",
+    "groups": [
+      "eng"
+    ]
+  },
+  "demo-oncall-token": {
+    "tenant": "platform",
+    "groups": [
+      "eng",
+      "oncall"
+    ]
+  }
+}

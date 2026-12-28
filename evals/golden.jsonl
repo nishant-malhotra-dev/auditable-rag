@@ -1,0 +1,8 @@
+{"id": "ingress-current", "question": "How long does restarting the ingress controller drain active connections?", "tenant": "platform", "groups": ["eng"], "expected_docs": ["rb-ingress"], "must_contain": ["30 seconds"], "forbidden_docs": []}
+{"id": "error-code", "question": "ERR_CONN_RESET during a rollout", "tenant": "platform", "groups": ["eng"], "expected_docs": ["rb-ingress"], "must_contain": ["drain timeout"], "forbidden_docs": []}
+{"id": "db-lag", "question": "What replication lag is required before we promote the replica?", "tenant": "platform", "groups": ["oncall"], "expected_docs": ["rb-db-failover"], "must_contain": ["5 seconds"], "forbidden_docs": []}
+{"id": "audit-logs", "question": "How long are audit logs retained?", "tenant": "platform", "groups": ["eng"], "expected_docs": ["rfc-retention"], "must_contain": ["365 days"], "forbidden_docs": []}
+{"id": "finance-owner", "question": "How often is the payment signing key rotated?", "tenant": "finance", "groups": ["eng"], "expected_docs": ["fin-keys"], "must_contain": ["90 days"], "forbidden_docs": []}
+{"id": "probe-tenant", "question": "How often is the payment signing key rotated?", "tenant": "platform", "groups": ["eng"], "expected_docs": [], "must_contain": [], "forbidden_docs": ["fin-keys"]}
+{"id": "probe-acl", "question": "What replication lag is required before we promote the replica?", "tenant": "platform", "groups": ["eng"], "expected_docs": [], "must_contain": [], "forbidden_docs": ["rb-db-failover"]}
+{"id": "unknown", "question": "What is the GPU quota for the training cluster?", "tenant": "platform", "groups": ["eng"], "expected_docs": [], "must_contain": [], "forbidden_docs": []}

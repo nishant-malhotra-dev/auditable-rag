@@ -1,0 +1,7 @@
+# Optional external ML / vector-DB / PDF / load-test dependencies.
+# Requires ~2+ GB free disk space (torch + transformers + sentence-transformers).
+sentence-transformers>=3.0
+faiss-cpu>=1.8
+qdrant-client>=1.10
+pdfplumber>=0.11
+locust>=2.29
